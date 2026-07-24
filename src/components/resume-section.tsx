@@ -1,26 +1,20 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { Download, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import SectionHeading from "@/components/section-heading";
 import { profile } from "@/data/profile";
+import FadeInWrapper from "@/components/fade-in-wrapper";
 
 export default function ResumeSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    // GSAP animation will be added in the animation pass
-  }, []);
-
   return (
-    <section
-      id="resume"
-      ref={sectionRef}
-      className="border-t border-border py-24 sm:py-32"
-    >
+    <FadeInWrapper direction="up" duration={0.6}>
+      <section
+        id="resume"
+        className="border-t border-border py-24 sm:py-32"
+      >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Resume"
@@ -65,12 +59,10 @@ export default function ResumeSection() {
             Download Resume
           </Button>
 
-          <p className="mt-3 text-xs text-muted-foreground">
-            {/* TODO: Drop your resume PDF at public/resume.pdf */}
-            File not yet available — placeholder path
-          </p>
+          
         </Card>
       </div>
-    </section>
+      </section>
+    </FadeInWrapper>
   );
 }

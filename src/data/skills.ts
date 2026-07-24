@@ -27,9 +27,9 @@ export const skills: SkillGroup[] = [
     category: "Backend",
     items: [
       { name: "Node.js", icon: "nodejs", level: 80 },
-      { name: "Express", icon: "express", level: 80 },
+      { name: "Express", icon: "expressjs", level: 80 },
       { name: "Python", icon: "python", level: 75 },
-      { name: "REST APIs", icon: "api", level: 85 },
+      { name: "REST APIs", icon: "rest", level: 85 },
     ],
   },
   {

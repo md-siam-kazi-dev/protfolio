@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, Download, Mail } from "lucide-react";
 import ImageWithFallback from "@/components/image-with-fallback";
@@ -59,7 +59,7 @@ export default function Hero() {
       viewport={{ once: true, amount: 0.85 }}
       transition={{ duration: 0.7, ease: "easeOut" }}
     >
-      <div className="absolute inset-0" aria-hidden="true" />
+      
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-center gap-8 md:flex-row md:gap-10 xl:gap-24">
         {/* Photo */}
         <div className="relative order-1 shrink-0 md:order-2">

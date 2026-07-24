@@ -11,10 +11,16 @@ import { getLenis } from "@/components/smooth-scroll-provider";
 
 const navLinks = [
   { href: "#home", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#education", label: "Education" },
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
   { href: "#resume", label: "Resume" },
+  { href: "#contact", label: "Contact Us" },
 ];
+
+const sectionOrder = ["home", "about", "skills", "education", "experience", "projects", "resume", "contact"];
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
@@ -32,17 +38,17 @@ export default function Navbar() {
       const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
       setScrollProgress(progress);
 
-      const sections = navLinks.map((link) => link.href.slice(1));
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
+      let current = sectionOrder[0];
+      for (const id of sectionOrder) {
+        const el = document.getElementById(id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 150) {
-            setActiveSection(sections[i]);
-            break;
+          if (rect.top <= window.innerHeight / 2) {
+            current = id;
           }
         }
       }
+      setActiveSection(current);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });

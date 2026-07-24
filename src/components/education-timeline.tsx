@@ -1,24 +1,18 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { GraduationCap } from "lucide-react";
 import SectionHeading from "@/components/section-heading";
 import { Card } from "@/components/ui/card";
 import { education } from "@/data/education";
+import FadeInWrapper from "@/components/fade-in-wrapper";
 
 export default function EducationTimeline() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    // GSAP animation will be added in the animation pass
-  }, []);
-
   return (
-    <section
-      id="education"
-      ref={sectionRef}
-      className="border-t border-border py-24 sm:py-32"
-    >
+    <FadeInWrapper direction="up" duration={0.6}>
+      <section
+        id="education"
+        className="border-t border-border py-24 sm:py-32"
+      >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Education"
@@ -55,6 +49,7 @@ export default function EducationTimeline() {
           ))}
         </div>
       </div>
-    </section>
+      </section>
+    </FadeInWrapper>
   );
 }

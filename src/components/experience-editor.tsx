@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Briefcase } from "lucide-react";
 import SectionHeading from "@/components/section-heading";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { experience, emptyExperienceMessage } from "@/data/experience";
 import type { ExperienceEntry } from "@/data/experience";
+import FadeInWrapper from "@/components/fade-in-wrapper";
 
 function getTechIcon(tech: string) {
   const color = "#61afef";
@@ -150,12 +151,7 @@ function ExperienceCodeBlock({ entry }: { entry: ExperienceEntry }) {
 }
 
 export default function ExperienceEditor() {
-  const sectionRef = useRef<HTMLElement>(null);
   const [activeJob, setActiveJob] = useState<string | null>(null);
-
-  useEffect(() => {
-    // GSAP animation will be added in the animation pass
-  }, []);
 
   useEffect(() => {
     if (experience.length > 0 && !activeJob) {
@@ -166,11 +162,11 @@ export default function ExperienceEditor() {
   const hasExperience = experience.length > 0;
 
   return (
-    <section
-      id="experience"
-      ref={sectionRef}
-      className="border-t border-border py-24 sm:py-32"
-    >
+    <FadeInWrapper direction="up" duration={0.6}>
+      <section
+        id="experience"
+        className="border-t border-border py-24 sm:py-32"
+      >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Experience"
@@ -226,6 +222,7 @@ export default function ExperienceEditor() {
           </div>
         )}
       </div>
-    </section>
+      </section>
+    </FadeInWrapper>
   );
 }

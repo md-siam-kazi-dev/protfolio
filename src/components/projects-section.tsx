@@ -9,20 +9,57 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { projects } from "@/data/projects";
 import { problemSolvingProfiles } from "@/data/problem-solving";
+import FadeInWrapper from "@/components/fade-in-wrapper";
 
-export default function ProjectsSection() {
-  const sectionRef = useRef<HTMLElement>(null);
+function NumberTicker({ value, suffix = "" }: { value: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const animated = useRef(false);
 
   useEffect(() => {
-    // GSAP animation will be added in the animation pass
-  }, []);
+    if (!ref.current || animated.current) return;
+    const el = ref.current;
+    const start = 0;
+    const end = value;
+    const duration = 1.5;
+    let startTime: number | null = null;
 
+    function animate(timestamp: number) {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(eased * (end - start) + start);
+      el.textContent = `${current}${suffix}`;
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        el.textContent = `${end}${suffix}`;
+      }
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !animated.current) {
+          animated.current = true;
+          requestAnimationFrame(animate);
+        }
+      },
+      { threshold: 0.5 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [value, suffix]);
+
+  return <span ref={ref}>0{suffix}</span>;
+}
+
+export default function ProjectsSection() {
   return (
-    <section
-      id="projects"
-      ref={sectionRef}
-      className="border-t border-border py-24 sm:py-32"
-    >
+    <FadeInWrapper direction="up" duration={0.6}>
+      <section
+        id="projects"
+        className="border-t border-border py-24 sm:py-32"
+      >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Projects"
@@ -71,13 +108,16 @@ export default function ProjectsSection() {
                       <div className="flex items-center gap-1.5 text-sm">
                         <Trophy className="h-4 w-4 shrink-0 text-yellow-500" />
                         <span>
-                          <strong>{entry.solved}</strong> solved
+                          <strong>
+                            <NumberTicker value={entry.solved} />
+                          </strong>{" "}
+                          solved
                         </span>
                       </div>
                     )}
                     {entry.rating !== undefined && (
                       <Badge variant="secondary" className="text-xs">
-                        Rating: {entry.rating}
+                        Rating: <NumberTicker value={entry.rating} /> Max Rating: <NumberTicker value={900} />
                       </Badge>
                     )}
                   </div>
@@ -99,6 +139,7 @@ export default function ProjectsSection() {
           </div>
         )}
       </div>
-    </section>
+      </section>
+    </FadeInWrapper>
   );
 }

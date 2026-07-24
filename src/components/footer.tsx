@@ -1,6 +1,9 @@
+"use client";
+
 import { ArrowUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/data/profile";
+import FadeInWrapper from "@/components/fade-in-wrapper";
 
 function GithubIcon({ className }: { className?: string }) {
   return (
@@ -12,7 +15,8 @@ function GithubIcon({ className }: { className?: string }) {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border">
+    <FadeInWrapper direction="up" duration={0.6}>
+      <footer className="border-t border-border">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-8 sm:px-6">
         {/* Social icons */}
         <div className="flex items-center gap-4">
@@ -48,7 +52,7 @@ export default function Footer() {
         {/* Attribution */}
         <p className="text-center text-sm text-muted-foreground">
           &copy; {new Date().getFullYear()} {profile.name}. Designed & built
-          by {profile.name.split(" ")[0]}.
+          by {profile.name}.
         </p>
 
         {/* Back to top */}
@@ -62,6 +66,7 @@ export default function Footer() {
           Back to top
         </Button>
       </div>
-    </footer>
+      </footer>
+    </FadeInWrapper>
   );
 }

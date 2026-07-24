@@ -5,14 +5,14 @@ export const profile = {
   photo: "/profilepic.png",
   location: "Dhaka, Bangladesh",
   email: "itzsksiam@gmail.com",
-  phone: "+880-1XXX-XXXXXX",
+  phone: "+8801312852317",
   whatsapp: "", // optional — add your WhatsApp number here
   resumeUrl: "/resume.pdf",
   socials: [
     { label: "GitHub", url: "https://github.com/md-siam-kazi-dev", icon: "github" },
-    { label: "LinkedIn", url: "https://linkedin.com/in/TODO", icon: "linkedin" },
-    { label: "Twitter", url: "https://x.com/TODO", icon: "twitter" },
-    { label: "Facebook", url: "https://facebook.com/TODO", icon: "facebook" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/mdsiamkazi/", icon: "linkedin" },
+    
+    { label: "Facebook", url: "https://www.facebook.com/profile.php?id=100089979251270", icon: "facebook" },
   ],
   heroBadges: [
     { label: "Problem Solver", side: "top" },

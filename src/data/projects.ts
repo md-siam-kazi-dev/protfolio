@@ -5,10 +5,10 @@ export interface Project {
   shortDescription: string;
   description: string;
   stack: string[];
-  liveUrl?: string;
-  githubUrl?: string;
   challenges: string;
   improvements: string;
+  liveUrl?: string;
+  githubUrl?: string;
   featured?: boolean;
 }
 
@@ -23,12 +23,12 @@ export const projects: Project[] = [
     description:
       "A modern, responsive developer portfolio showcasing skills, experience, and projects. Built with Next.js 15 App Router, TypeScript, Tailwind CSS, and shadcn/ui components. Features include a code-editor-styled experience section, dark/light theme toggle, contact form, and GSAP-powered scroll animations.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "GSAP"],
-    liveUrl: "https://portfolio.example.com",
-    githubUrl: "https://github.com/md-siam-kazi-dev/protfolio",
     challenges:
-      "Designing a unique code-editor-styled experience component that's both visually appealing and functional across screen sizes. Implementing smooth GSAP animations while respecting prefers-reduced-motion.",
+      "Structuring the data layer so that all personal content lives in typed data files rather than hardcoded JSX was the first challenge. Ensuring the code-editor experience tab component renders correctly with smooth cross-fade transitions between job entries required careful GSAP ScrollTrigger setup. Making the site fully responsive across 375px to 1440px while keeping the experience tab readable on small screens also required multiple layout passes.",
     improvements:
-      "Add a blog section, integrate a headless CMS for easier content management, and add internationalization support.",
+      "Adding a CMS or static site generator integration so the owner can update content without touching code. Adding a blog section with markdown support. Implementing server-side rendering for the project detail pages to improve SEO. Adding more interactive problem-solving visualizations and integrating real-time competitive programming stats APIs.",
+    liveUrl: "https://mdsiamkazi.vercel.app/",
+    githubUrl: "https://github.com/md-siam-kazi-dev/protfolio",
     featured: true,
   },
   {
@@ -37,43 +37,39 @@ export const projects: Project[] = [
     image: "/images/projects/ecommerce.jpg",
     shortDescription: "A full-stack Ticket Booking application with payment integration.",
     description:
-      "A complete e-commerce solution featuring product management, shopping cart, user authentication, order processing, and payment gateway integration. Built with React, Node.js, and PostgreSQL.",
-    stack: ["React", "Node.js","NextJS", "Express", "MongoDB", "Stripe"],
+      "A full-stack ticket booking platform where users can browse events, select seats, and complete purchases securely. Built with React, Node.js, and MongoDB, it features user authentication, a persistent booking cart, Stripe payment integration, and an admin dashboard for managing events and orders.",
+    stack: ["React", "Node.js", "NextJS", "Express", "MongoDB", "Stripe"],
+    challenges:
+      "Implementing real-time seat selection without conflicts when multiple users book simultaneously required careful state management and optimistic UI updates. Integrating Stripe payment flow with proper webhook handling for order confirmation was complex, especially ensuring idempotency and handling partial failures. Designing the admin dashboard to be both powerful and simple enough for non-technical event organizers was a UX challenge.",
+    improvements:
+      "Adding email notifications for booking confirmations and cancellations. Implementing a waitlist feature for sold-out events. Adding analytics dashboard for event organizers with sales trends and attendee demographics. Supporting coupon codes and promotional discounts. Adding multi-currency support for international events.",
     liveUrl: "https://ticketbookplatform.vercel.app/",
     githubUrl: "https://github.com/md-siam-kazi-dev/ticketbookplatform",
-    challenges:
-      "Implementing a robust cart system that persists across sessions and handling concurrent inventory updates without race conditions.",
-    improvements:
-      "Add real-time inventory tracking with Zustand and implement a recommendation engine based on user behavior.",
   },
   {
     slug: "project-3",
-    name: "Task Management App",
-    image: "/images/projects/taskapp.jpg",
-    shortDescription: "Collaborative task management with real-time updates.",
+    name: "Pet Adoption Platform",
+    image: "/images/projects/pet.jpg",
+    shortDescription: "A platform to browse, adopt, and rehome pets.",
     description:
-      "A Kanban-style task management application with drag-and-drop, real-time collaboration, team workspaces, and deadline tracking. Features include role-based access control and activity logging.",
-    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Socket.io"],
-    liveUrl: "https://tasks.example.com",
-    githubUrl: "https://github.com/md-siam-kazi-dev/task-manager",
+      "A pet adoption platform that connects shelters with potential adopters. Users can browse available pets, view detailed profiles, and submit adoption applications. Built with Next.js and MongoDB, it includes pet search and filtering, an application workflow, and an admin panel for managing listings.",
+    stack: ["Next.js", "MongoDB"],
     challenges:
-      "Implementing real-time synchronization across multiple users without conflicts, and designing an intuitive drag-and-drop interface.",
+      "Building an efficient search and filtering system that handles multiple criteria (species, breed, age, location) with fast query performance on MongoDB was challenging. Designing the application workflow to be intuitive while collecting enough information from adopters required multiple iterations. Ensuring the admin panel could handle concurrent shelter users uploading photos and updating listings without conflicts was another difficulty.",
     improvements:
-      "Add a mobile app using React Native, implement AI-powered task suggestions, and integrate with popular calendars.",
+      "Adding a chat system for direct communication between adopters and shelters. Implementing AI-powered pet matching based on adopter preferences and lifestyle. Adding a foster program module. Supporting multi-language content for broader reach. Integrating with veterinary records for health history tracking.",
+    liveUrl: "https://assignment-9-bvgd.vercel.app/",
+    githubUrl: "https://github.com/md-siam-kazi-dev/PawNest",
   },
-  {
-    slug: "project-4",
-    name: "Weather Dashboard",
-    image: "/images/projects/weather.jpg",
-    shortDescription: "Real-time weather dashboard with location-based forecasts.",
-    description:
-      "A weather dashboard that displays current conditions, hourly and weekly forecasts using OpenWeatherMap API. Features include location search, saved locations, and beautiful data visualizations.",
-    stack: ["React", "TypeScript", "Chart.js", "Tailwind CSS"],
-    liveUrl: "https://weather.example.com",
-    githubUrl: "https://github.com/md-siam-kazi-dev/weather-dashboard",
-    challenges:
-      "Handling API rate limits gracefully and providing a seamless experience when switching between saved locations.",
-    improvements:
-      "Add weather alerts/notifications, air quality index, and historical weather data comparison.",
-  },
+//   {
+//     slug: "project-4",
+//     name: "Weather Dashboard",
+//     image: "/images/projects/weather.jpg",
+//     shortDescription: "Real-time weather dashboard with location-based forecasts.",
+//     description:
+//       "A weather dashboard that displays current conditions, hourly and weekly forecasts using OpenWeatherMap API. Features include location search, saved locations, and beautiful data visualizations.",
+//     stack: ["React", "TypeScript", "Chart.js", "Tailwind CSS"],
+//     liveUrl: "https://weather.example.com",
+//     githubUrl: "https://github.com/md-siam-kazi-dev/weather-dashboard",
+//   },
 ];
