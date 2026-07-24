@@ -6,10 +6,12 @@ import ExperienceEditor from "@/components/experience-editor";
 import ProjectsSection from "@/components/projects-section";
 import ResumeSection from "@/components/resume-section";
 import ContactSection from "@/components/contact-form";
+// import SplashScreen from "@/components/SplashScreen";
 
 export default function Home() {
   return (
     <>
+
       <Hero />
       <AboutSection />
       <SkillsSection />

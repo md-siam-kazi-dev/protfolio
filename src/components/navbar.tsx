@@ -7,16 +7,13 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import ThemeToggle from "@/components/theme-toggle";
 import { profile } from "@/data/profile";
+import { getLenis } from "@/components/smooth-scroll-provider";
 
 const navLinks = [
   { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#education", label: "Education" },
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
   { href: "#resume", label: "Resume" },
-  { href: "#contact", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -56,7 +53,12 @@ export default function Navbar() {
     e.preventDefault();
     const target = document.querySelector(href);
     if (target) {
-      target.scrollIntoView({ behavior: "smooth" });
+      const lenis = getLenis();
+      if (lenis) {
+        lenis.scrollTo(target as HTMLElement);
+      } else {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
     }
   };
 

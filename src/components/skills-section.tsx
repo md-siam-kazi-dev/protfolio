@@ -1,25 +1,25 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import SectionHeading from "@/components/section-heading";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { skills, type SkillCategory } from "@/data/skills";
 import {
-  Globe,
+  Braces,
+  Container,
   Cpu,
+  Database,
   FileCode2,
+  GitBranch,
+  Globe,
+  Hash,
   Paintbrush,
   Server,
-  Database,
-  Container,
-  GitBranch,
-  Terminal,
-  Braces,
-  Hash,
   Settings2,
+  Terminal,
 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 const categoryLabels: Record<SkillCategory, string> = {
   Frontend: "Frontend",
@@ -31,32 +31,80 @@ const categoryLabels: Record<SkillCategory, string> = {
 
 function getTechIcon(icon: string) {
   const i = icon.toLowerCase();
-  if (i === "next.js" || i === "nextjs") return <Globe size={24} aria-hidden="true" />;
-  if (i === "react") return <Cpu size={24} aria-hidden="true" />;
+  if (i === "next.js" || i === "nextjs") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm4.8 14.1-1.7-1.2 1.7-1.2-1.3-2.1-2.2.1 1.6-1.3h-1.6l-1.5 1.3 1.6-1.3H10l-2.2-.1 1.3 2.1 1.7 1.2-1.7 1.2 1.3.1 2.2-.1-1.6 1.3h1.6l1.5-1.3-1.6 1.3h1.6l2.2.1-1.3-2.1z" />
+      </svg>
+    );
+  }
+  if (i === "react") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 10.5c-1.5 0-2.7 1.2-2.7 2.7s1.2 2.7 2.7 2.7 2.7-1.2 2.7-2.7-1.2-2.7-2.7-2.7zm0 4.4c-.9 0-1.7-.7-1.7-1.7s.7-1.7 1.7-1.7 1.7.7 1.7 1.7-.8 1.7-1.7 1.7z" />
+      </svg>
+    );
+  }
   if (i === "typescript") return <Braces size={24} aria-hidden="true" />;
-  if (i === "tailwind css" || i === "tailwindcss") return <Paintbrush size={24} aria-hidden="true" />;
-  if (i === "html5") return <FileCode2 size={24} aria-hidden="true" />;
-  if (i === "css3") return <Paintbrush size={24} aria-hidden="true" />;
-  if (i === "node.js" || i === "nodejs") return <Server size={24} aria-hidden="true" />;
+  if (i === "tailwind css" || i === "tailwindcss")
+    return <Paintbrush size={24} aria-hidden="true" />;
+  if (i === "html5" || i === "html") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M3.6 2.3h16.8l-1.6 18.1L12 22l-6.8-1.6L3.6 2.3zM11 6.8h1.6l.4 2.6H11V6.8zm2.5 4.9h-2.1v2h2.1v-2z" />
+      </svg>
+    );
+  }
+  if (i === "css3" || i.includes("css")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M2.5 2h19l-1.6 18.6L12 22l-7.9-1.4L2.5 2zM11 6.5h1.5l.3 2.2H11V6.5zm2.5 4.7h-2v2h2v-2z" />
+      </svg>
+    );
+  }
+  if (i === "node.js" || i === "nodejs") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm4.8 14.1-1.7-1.2 1.7-1.2-1.3-2.1-2.2.1 1.6-1.3h-1.6l-1.5 1.3 1.6-1.3H10l-2.2-.1 1.3 2.1 1.7 1.2-1.7 1.2 1.3.1 2.2-.1-1.6 1.3h1.6l1.5-1.3-1.6 1.3h1.6l2.2.1-1.3-2.1z" />
+      </svg>
+    );
+  }
   if (i === "express") return <Server size={24} aria-hidden="true" />;
   if (i === "python") return <Terminal size={24} aria-hidden="true" />;
-  if (i === "rest apis" || i === "api") return <Settings2 size={24} aria-hidden="true" />;
-  if (i === "postgresql") return <Database size={24} aria-hidden="true" />;
-  if (i === "mongodb") return <Database size={24} aria-hidden="true" />;
+  if (i === "rest apis" || i === "api")
+    return <Settings2 size={24} aria-hidden="true" />;
+  if (i === "postgresql") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2-6-4.8-6 4.8 2.4-7.2-6-4.8h7.6z" />
+      </svg>
+    );
+  }
+  if (i === "mongodb") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm1.5 13.5c-.5 1-2.3 2.2-3.3 2.2l-.2-.7h-.1c-.5-.2-.8-.6-.8-1.2l3.4.7z" />
+      </svg>
+    );
+  }
   if (i === "prisma") return <Database size={24} aria-hidden="true" />;
   if (i === "git") return <GitBranch size={24} aria-hidden="true" />;
   if (i === "docker") return <Container size={24} aria-hidden="true" />;
-  if (i === "vscode") return <FileCode2 size={24} aria-hidden="true" />;
+  if (i === "vscode" || i === "vs code")
+    return <FileCode2 size={24} aria-hidden="true" />;
   if (i === "figma") return <Paintbrush size={24} aria-hidden="true" />;
   if (i === "linux") return <Terminal size={24} aria-hidden="true" />;
-  if (i === "data structures" || i === "dsa") return <Hash size={24} aria-hidden="true" />;
-  if (i === "algorithms" || i === "algo") return <Cpu size={24} aria-hidden="true" />;
+  if (i === "data structures" || i === "dsa")
+    return <Hash size={24} aria-hidden="true" />;
+  if (i === "algorithms" || i === "algo")
+    return <Cpu size={24} aria-hidden="true" />;
   return <Settings2 size={24} aria-hidden="true" />;
 }
 
 export default function SkillsSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [activeCategory, setActiveCategory] = useState<SkillCategory>("Frontend");
+  const [activeCategory, setActiveCategory] =
+    useState<SkillCategory>("Frontend");
 
   useEffect(() => {
     // GSAP animation will be added in the animation pass

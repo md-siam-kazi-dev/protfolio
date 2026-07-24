@@ -1,18 +1,35 @@
 "use client";
 
-import { useEffect } from "react";
+import { ReactNode, useEffect } from "react";
+import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Expose Lenis instance so other components (e.g. navbar) can call scrollTo()
+let lenisInstance: Lenis | null = null;
+export const getLenis = () => lenisInstance;
+
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    // gsap.context() scopes all tweens/triggers created inside it so that
-    // ctx.revert() can properly undo them (including resetting inline
-    // styles like opacity/transform) instead of just killing the tween
-    // wherever it happens to be — which is what was leaving elements
-    // stuck invisible.
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: "vertical",
+      gestureOrientation: "vertical",
+      smoothWheel: true,
+    });
+
+    lenisInstance = lenis;
+
+    lenis.on("scroll", ScrollTrigger.update);
+
+    gsap.ticker.add((time: number) => {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+
     const ctx = gsap.context(() => {
       const elements = document.querySelectorAll("[data-animate]");
 
@@ -52,18 +69,28 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
         }
       });
 
-      // Make sure ScrollTrigger re-measures positions once everything
-      // (images, fonts) has settled, so elements already in view on load
-      // (like the Hero) are correctly detected and played immediately
-      // instead of relying on a stale first measurement.
+      const heroElements = document.querySelectorAll("[data-animate-hero]");
+      heroElements.forEach((el) => {
+        const element = el as HTMLElement;
+        const animationType = element.dataset.animateHero;
+        if (animationType === "fade-in-up") {
+          gsap.from(element, { opacity: 0, y: 40, duration: 0.8, ease: "power2.out", delay: 0.1 });
+        } else if (animationType === "fade-in") {
+          gsap.from(element, { opacity: 0, duration: 0.8, ease: "power2.out", delay: 0.1 });
+        }
+      });
+
       requestAnimationFrame(() => ScrollTrigger.refresh());
     });
 
-    // ctx.revert() undoes everything gsap.context() created — including
-    // resetting any inline styles gsap.from() applied — so a Strict Mode
-    // double-invoke (or real unmount) can't leave elements stuck at
-    // opacity: 0.
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      gsap.ticker.remove((time: number) => {
+        lenis.raf(time * 1000);
+      });
+      lenis.destroy();
+      lenisInstance = null;
+    };
   }, []);
 
   return <>{children}</>;

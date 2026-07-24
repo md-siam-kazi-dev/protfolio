@@ -33,18 +33,18 @@ export const projects: Project[] = [
   },
   {
     slug: "project-2",
-    name: "E-Commerce Platform",
+    name: "Ticket Booking Platform",
     image: "/images/projects/ecommerce.jpg",
-    shortDescription: "A full-stack e-commerce application with payment integration.",
+    shortDescription: "A full-stack Ticket Booking application with payment integration.",
     description:
       "A complete e-commerce solution featuring product management, shopping cart, user authentication, order processing, and payment gateway integration. Built with React, Node.js, and PostgreSQL.",
-    stack: ["React", "Node.js", "Express", "PostgreSQL", "Stripe"],
-    liveUrl: "https://ecommerce.example.com",
-    githubUrl: "https://github.com/md-siam-kazi-dev/ecommerce",
+    stack: ["React", "Node.js","NextJS", "Express", "MongoDB", "Stripe"],
+    liveUrl: "https://ticketbookplatform.vercel.app/",
+    githubUrl: "https://github.com/md-siam-kazi-dev/ticketbookplatform",
     challenges:
       "Implementing a robust cart system that persists across sessions and handling concurrent inventory updates without race conditions.",
     improvements:
-      "Add real-time inventory tracking with WebSockets and implement a recommendation engine based on user behavior.",
+      "Add real-time inventory tracking with Zustand and implement a recommendation engine based on user behavior.",
   },
   {
     slug: "project-3",

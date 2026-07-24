@@ -1,12 +1,16 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+"use client";
+
+import { useState } from "react";
 import ImageWithFallback from "@/components/image-with-fallback";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import ProjectModal from "@/components/project-modal";
 import type { Project } from "@/data/projects";
 
 export default function ProjectCard({ project }: { project: Project }) {
+  const [open, setOpen] = useState(false);
+
   return (
     <Card className="group overflow-hidden transition-all hover:border-primary/30 hover:shadow-sm">
       {/* Image */}
@@ -43,16 +47,13 @@ export default function ProjectCard({ project }: { project: Project }) {
 
         {/* CTA */}
         <div className="mt-5 flex items-center gap-3">
-          <Button
-            variant="default"
-            size="sm"
-            render={<Link href={`/projects/${project.slug}`} />}
-          >
+          <Button variant="default" size="sm" onClick={() => setOpen(true)}>
             View More
-            <ArrowUpRight className="ml-1 h-3.5 w-3.5" />
           </Button>
         </div>
       </div>
+
+      <ProjectModal project={project} open={open} onOpenChange={setOpen} />
     </Card>
   );
 }

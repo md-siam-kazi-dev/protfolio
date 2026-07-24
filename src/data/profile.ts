@@ -4,7 +4,7 @@ export const profile = {
   tagline: "I build fast, accessible, and delightful web experiences.",
   photo: "/profilepic.png",
   location: "Dhaka, Bangladesh",
-  email: "contact@siamkazi.dev",
+  email: "itzsksiam@gmail.com",
   phone: "+880-1XXX-XXXXXX",
   whatsapp: "", // optional — add your WhatsApp number here
   resumeUrl: "/resume.pdf",
