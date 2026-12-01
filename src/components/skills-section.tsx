@@ -68,12 +68,12 @@ export default function SkillsSection() {
             onValueChange={(v) => setActiveCategory(v as SkillCategory)}
             className="w-full"
           >
-            <TabsList className="mb-10 h-auto flex-wrap justify-start gap-1 rounded-full border border-border bg-card p-1.5">
+            <TabsList className="mb-10 flex h-auto w-full max-w-full flex-nowrap justify-start gap-1 overflow-x-auto rounded-2xl border border-border bg-card p-1.5 [-ms-overflow-style:none] [scrollbar-width:none] sm:flex-wrap sm:rounded-full [&::-webkit-scrollbar]:hidden">
               {skills.map((group) => (
                 <TabsTrigger
                   key={group.category}
                   value={group.category}
-                  className="rounded-full px-4 py-2 text-sm"
+                  className="h-auto flex-none shrink-0 rounded-full px-3.5 py-2 text-[13px] whitespace-nowrap sm:px-4 sm:text-sm"
                 >
                   {categoryLabels[group.category]}
                   <span className="ml-1.5 font-mono text-[11px] opacity-60">
