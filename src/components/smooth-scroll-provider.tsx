@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useEffect } from "react";
+import { useEffect } from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,6 +10,22 @@ gsap.registerPlugin(ScrollTrigger);
 // Expose Lenis instance so other components (e.g. navbar) can call scrollTo()
 let lenisInstance: Lenis | null = null;
 export const getLenis = () => lenisInstance;
+
+/** Smooth-scroll to an in-page section (falls back to native scrolling,
+ *  and to home-page navigation when the section isn't on this page). */
+export function scrollToSection(selector: string) {
+  const target = document.querySelector(selector);
+  if (!target) {
+    window.location.href = `/${selector}`;
+    return;
+  }
+  const lenis = getLenis();
+  if (lenis) {
+    lenis.scrollTo(target as HTMLElement, { offset: -96 });
+  } else {
+    (target as HTMLElement).scrollIntoView({ behavior: "smooth" });
+  }
+}
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {

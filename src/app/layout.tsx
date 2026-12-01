@@ -5,7 +5,21 @@ import { ThemeProvider } from "@/components/theme-provider";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import SmoothScrollProvider from "@/components/smooth-scroll-provider";
-import { Particles } from "@/components/ui/particles";
+import { profile } from "@/data/profile";
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  email: `mailto:${profile.email}`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Dhaka",
+    addressCountry: "BD",
+  },
+  sameAs: profile.socials.map((s) => s.url),
+};
 
 const geistSans = Geist({
   variable: "--font-sans",
@@ -18,6 +32,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://mdsiamkazi.vercel.app"),
   title: "Md Siam Kazi | Full Stack Developer",
   description:
     "Full Stack Developer specializing in building fast, accessible, and delightful web experiences with Next.js, React, TypeScript, and modern web technologies.",
@@ -81,25 +96,18 @@ export default function RootLayout({
         />
       </head>
         <body className="min-h-screen bg-background text-foreground antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <ThemeProvider>
           <SmoothScrollProvider>
             <div className="relative flex min-h-screen flex-col">
-              
-              <div className="relative z-10">
-                <Navbar />
-                <main className="flex-1">{children}</main>
-                <Footer />
-              </div>
+              <Navbar />
+              <main className="flex-1">{children}</main>
+              <Footer />
             </div>
           </SmoothScrollProvider>
-          <Particles
-                className="fixed inset-0 -z-3"
-                quantity={1000}
-                staticity={8}
-                ease={60}
-                size={0.5}
-                color="#3b82f6"
-              />
         </ThemeProvider>
       </body>
     </html>

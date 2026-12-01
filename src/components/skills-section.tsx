@@ -1,11 +1,10 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 import SectionHeading from "@/components/section-heading";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import StackIcon from "tech-stack-icons";
 import { skills, type SkillCategory } from "@/data/skills";
-import { useState } from "react";
 import FadeInWrapper from "@/components/fade-in-wrapper";
 
 const categoryLabels: Record<SkillCategory, string> = {
@@ -14,6 +13,14 @@ const categoryLabels: Record<SkillCategory, string> = {
   Database: "Database",
   Tools: "Tools & DevOps",
   Other: "Other",
+};
+
+const categoryNotes: Record<SkillCategory, string> = {
+  Frontend: "Interfaces, design systems, and everything the user sees.",
+  Backend: "APIs, servers, and the logic behind the product.",
+  Database: "Modeling, querying, and storing data reliably.",
+  Tools: "The workflow that keeps shipping fast and safe.",
+  Other: "Foundations that make all of the above stronger.",
 };
 
 function getTechIcon(icon: string) {
@@ -46,14 +53,9 @@ export default function SkillsSection() {
   const [activeCategory, setActiveCategory] =
     useState<SkillCategory>("Frontend");
 
-  const activeSkills = skills.find((s) => s.category === activeCategory);
-
   return (
     <FadeInWrapper direction="up" duration={0.6}>
-      <section
-        id="skills"
-        className="border-t border-border py-24 sm:py-32"
-      >
+      <section id="skills" className="border-t border-border py-24 sm:py-32">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
             eyebrow="Skills"
@@ -62,51 +64,60 @@ export default function SkillsSection() {
           />
 
           <Tabs
-            defaultValue="Frontend"
             value={activeCategory}
             onValueChange={(v) => setActiveCategory(v as SkillCategory)}
             className="w-full"
           >
-            <TabsList className="mb-8 flex-wrap">
+            <TabsList className="mb-10 h-auto flex-wrap justify-start gap-1 rounded-full border border-border bg-card p-1.5">
               {skills.map((group) => (
-                <TabsTrigger key={group.category} value={group.category}>
+                <TabsTrigger
+                  key={group.category}
+                  value={group.category}
+                  className="rounded-full px-4 py-2 text-sm"
+                >
                   {categoryLabels[group.category]}
+                  <span className="ml-1.5 font-mono text-[11px] opacity-60">
+                    {group.items.length}
+                  </span>
                 </TabsTrigger>
               ))}
             </TabsList>
 
             {skills.map((group) => (
               <TabsContent key={group.category} value={group.category}>
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={group.category}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.3, ease: "easeInOut" }}
-                  >
-                    <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-                      {group.items.map((skill) => (
-                        <div
-                          key={skill.name}
-                          className="flex flex-col items-center gap-3 p-6 text-center transition-all hover:bg-primary/5 rounded-xl"
-                        >
-                          <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all duration-300 hover:shadow-[0_0_12px_rgba(56,189,248,0.5),0_0_24px_rgba(56,189,248,0.3),0_0_48px_rgba(56,189,248,0.1)]">
-                            <StackIcon
-                              name={getTechIcon(skill.icon)}
-                              className="h-8 w-8"
-                            />
-                          </div>
-                          <p className="font-medium">{skill.name}</p>
-                        </div>
-                      ))}
+                <p className="mb-6 text-sm text-muted-foreground">
+                  {categoryNotes[group.category]}
+                </p>
+                <div
+                  key={group.category}
+                  className="grid animate-in gap-3.5 fade-in duration-300 sm:grid-cols-2 lg:grid-cols-3"
+                >
+                  {group.items.map((skill) => (
+                    <div
+                      key={skill.name}
+                      className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-4.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/[0.06] sm:p-5"
+                    >
+                      <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-primary/[0.07] ring-1 ring-primary/15 ring-inset transition-colors group-hover:bg-primary/[0.12]">
+                        <StackIcon
+                          name={getTechIcon(skill.icon)}
+                          className="h-7 w-7"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="truncate font-medium text-foreground">
+                          {skill.name}
+                        </p>
+                        <p className="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
+                          {categoryLabels[group.category]}
+                        </p>
+                      </div>
                     </div>
-                  </motion.div>
-                </AnimatePresence>
+                  ))}
+                </div>
               </TabsContent>
-             ))}
-           </Tabs>
-         </div>
+            ))}
+          </Tabs>
+        </div>
       </section>
     </FadeInWrapper>
   );

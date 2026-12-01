@@ -1,54 +1,55 @@
-"use client";
-
 import { GraduationCap } from "lucide-react";
 import SectionHeading from "@/components/section-heading";
-import { Card } from "@/components/ui/card";
 import { education } from "@/data/education";
 import FadeInWrapper from "@/components/fade-in-wrapper";
 
 export default function EducationTimeline() {
   return (
     <FadeInWrapper direction="up" duration={0.6}>
-      <section
-        id="education"
-        className="border-t border-border py-24 sm:py-32"
-      >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading
-          eyebrow="Education"
-          title="Academic Background"
-          description="My formal education and qualifications."
-        />
+      <section id="education" className="border-t border-border py-24 sm:py-32">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeading
+            eyebrow="Education"
+            title="Academic Background"
+            description="My formal education and qualifications."
+          />
 
-        <div className="relative space-y-8 before:absolute before:left-[23px] before:top-2 before:h-[calc(100%-32px)] before:w-0.5 before:bg-border">
-          {education.map((entry, index) => (
-            <div key={index} className="relative flex gap-6">
-              {/* Icon */}
-              <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border bg-background">
-                <GraduationCap className="h-5 w-5 text-primary" />
-              </div>
+          <div className="relative max-w-3xl">
+            {/* Rail */}
+            <span
+              className="absolute top-2 bottom-2 left-[23px] w-px bg-border"
+              aria-hidden="true"
+            />
+            <div className="space-y-6">
+              {education.map((entry) => (
+                <div key={entry.institution} className="relative flex gap-5 sm:gap-6">
+                  <div className="relative z-10 grid h-12 w-12 shrink-0 place-items-center rounded-full border border-border bg-background">
+                    <GraduationCap className="h-5 w-5 text-primary" />
+                  </div>
 
-              {/* Content */}
-              <Card className="flex-1 p-5">
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
-                    <h3 className="font-semibold">{entry.institution}</h3>
-                    <p className="text-sm text-muted-foreground">
-                      {entry.degree} in {entry.field}
+                  <div className="min-w-0 flex-1 rounded-3xl border border-border bg-card p-6 transition-colors hover:border-primary/30 sm:p-7">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div>
+                        <h3 className="font-semibold tracking-tight text-foreground">
+                          {entry.institution}
+                        </h3>
+                        <p className="mt-1 text-sm text-muted-foreground">
+                          {entry.degree} · {entry.field}
+                        </p>
+                      </div>
+                      <span className="shrink-0 rounded-full border border-border px-3 py-1 font-mono text-xs text-muted-foreground">
+                        {entry.duration}
+                      </span>
+                    </div>
+                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                      {entry.note}
                     </p>
                   </div>
-                  <span className="shrink-0 text-xs font-medium text-muted-foreground">
-                    {entry.duration}
-                  </span>
                 </div>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  {entry.note}
-                </p>
-              </Card>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
-      </div>
       </section>
     </FadeInWrapper>
   );

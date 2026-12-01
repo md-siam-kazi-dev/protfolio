@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 
 interface FadeInWrapperProps {
@@ -23,8 +23,13 @@ export default function FadeInWrapper({
   direction = "up",
   duration = 0.6,
   delay = 0,
-  threshold = 0.85,
 }: FadeInWrapperProps) {
+  const reduceMotion = useReducedMotion();
+
+  if (reduceMotion) {
+    return <>{children}</>;
+  }
+
   const offset = directionOffsets[direction];
 
   const variants: Variants = {

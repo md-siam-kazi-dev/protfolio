@@ -1,180 +1,235 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
-import { ArrowDown, Download, Mail } from "lucide-react";
+import { gsap } from "gsap";
+import { ArrowDown, ArrowRight, Download, Mail, MapPin } from "lucide-react";
 import ImageWithFallback from "@/components/image-with-fallback";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/data/profile";
-
-function GithubIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
-      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-    </svg>
-  );
-}
-
-function LinkedinIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-    </svg>
-  );
-}
-
-function TwitterIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
-
-function FacebookIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
-      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-    </svg>
-  );
-}
-
-const socialIcons: Record<string, React.FC<{ className?: string }>> = {
-  github: GithubIcon,
-  linkedin: LinkedinIcon,
-  twitter: TwitterIcon,
-  facebook: FacebookIcon,
-};
+import { emptyExperienceMessage } from "@/data/experience";
+import { scrollToSection } from "@/components/smooth-scroll-provider";
+import { socialIcons } from "@/components/social-icons";
 
 export default function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const rootRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced || !rootRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        "[data-hero-item]",
+        { opacity: 0, y: 28 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          ease: "power3.out",
+          stagger: 0.09,
+          delay: 0.1,
+          clearProps: "transform",
+        }
+      );
+      gsap.fromTo(
+        "[data-hero-photo]",
+        { opacity: 0, y: 40, scale: 0.97 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 1.1,
+          ease: "power3.out",
+          delay: 0.35,
+          clearProps: "transform",
+        }
+      );
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <motion.section
+    <section
       id="home"
-      ref={sectionRef}
-      className="relative flex min-h-screen items-center justify-center px-4 pt-20"
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.85 }}
-      transition={{ duration: 0.7, ease: "easeOut" }}
+      ref={rootRef}
+      className="relative overflow-hidden pt-36 pb-20 sm:pt-40 lg:pb-28"
     >
-      
-      <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-center gap-8 md:flex-row md:gap-10 xl:gap-24">
-        {/* Photo */}
-        <div className="relative order-1 shrink-0 md:order-2">
-          <div
-            className="relative rounded-xl h-54 w-50 border-4 border-primary/20 bg-card/60 backdrop-blur-md sm:h-62 sm:w-56 md:h-80 md:w-72"
-            style={{ transform: "rotate(15deg)" }}
-          >
-            <ImageWithFallback
-              src={profile.photo}
-              alt={`${profile.name}'s profile photo`}
-              fill
-              className="object-cover rounded-xl h-60"
-              priority
-              fallbackText={profile.name.split(" ").map((n) => n[0]).join("")}
-            />
+      {/* Backdrop: technical grid + soft accent glow */}
+      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div
+          className="absolute inset-0 [mask-image:radial-gradient(ellipse_75%_60%_at_50%_0%,black,transparent)]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, color-mix(in srgb, var(--foreground) 5%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--foreground) 5%, transparent) 1px, transparent 1px)",
+            backgroundSize: "72px 72px",
+          }}
+        />
+        <div className="absolute -top-32 left-1/2 h-96 w-[42rem] max-w-none -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
+      </div>
+
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
+        {/* Content */}
+        <div className="lg:col-span-7">
+          <div data-hero-item className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              {emptyExperienceMessage.split(" — ")[0]}
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground">
+              <MapPin className="h-3.5 w-3.5 text-primary" />
+              {profile.location}
+            </span>
           </div>
 
-          {profile.heroBadges?.map((badge, idx) => (
-            <motion.div
-              key={badge.label}
-              className="absolute z-10"
-              style={{
-                top: badge.side === "top" ? "-10%" : badge.side === "bottom" ? "auto" : "50%",
-                bottom: badge.side === "bottom" ? "-14%" : undefined,
-                left: badge.side === "left" ? "-14%" : badge.side === "right" ? "auto" : "50%",
-                right: badge.side === "right" ? "-14%" : undefined,
-                translateX:
-                  badge.side === "top" || badge.side === "bottom"
-                    ? "-50%"
-                    : badge.side === "left" || badge.side === "right"
-                      ? "0"
-                      : "-50%",
-                translateY:
-                  badge.side === "top" || badge.side === "bottom" ? "0" : "-50%",
-              }}
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1, y: [0, -6, 0] }}
-              transition={{
-                scale: { duration: 0.6, delay: 0.2 + idx * 0.1, ease: "backOut" },
-                opacity: { duration: 0.4, delay: 0.15 + idx * 0.1 },
-                y: { duration: 3 + idx * 0.2, repeat: Infinity, ease: "easeInOut" },
-              }}
-            >
-              <span className="inline-flex items-center gap-1 rounded-full border border-border bg-card/80 px-3 py-1 text-xs font-medium shadow-sm backdrop-blur-sm">
-                {badge.label}
-              </span>
-            </motion.div>
-          ))}
-        </div>
+          <p
+            data-hero-item
+            className="mt-8 font-mono text-xs font-medium uppercase tracking-[0.35em] text-primary sm:text-sm"
+          >
+            Hello, I&apos;m Siam
+          </p>
 
-        {/* Content */}
-        <div className="order-2 flex flex-col items-center text-center md:order-1 md:items-start md:text-left">
-          <p className="mb-2 text-sm font-medium text-primary">Hi, I'm</p>
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-            {profile.name}
+          <h1
+            data-hero-item
+            className="mt-4 text-[2.65rem] leading-[1.05] font-bold tracking-tight text-foreground sm:text-6xl lg:text-[4.35rem]"
+          >
+            Building digital experiences that solve{" "}
+            <span className="bg-gradient-to-r from-primary via-violet-500 to-fuchsia-500 bg-clip-text text-transparent">
+              real problems.
+            </span>
           </h1>
-          <p className="mt-2 text-xl text-muted-foreground sm:text-2xl">{profile.role}</p>
-          <p className="mt-4 max-w-lg text-base text-muted-foreground">{profile.tagline}</p>
 
-          {/* CTAs */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button render={<a href="#contact" />} size="lg">
-              <Mail className="mr-2 h-4 w-4" />
-              Contact Me
-            </Button>
+          <p
+            data-hero-item
+            className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"
+          >
+            I&apos;m a software developer passionate about building scalable web
+            applications, backend systems, and useful digital products.
+          </p>
+
+          <div data-hero-item className="mt-9 flex flex-wrap items-center gap-3">
             <Button
-              variant="outline"
               size="lg"
-              render={
-                <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" download />
-              }
-            >
-              <Download className="mr-2 h-4 w-4" />
-              Resume
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
+              className="h-11 px-5 text-[15px]"
               render={
                 <a
-                  href="https://github.com/md-siam-kazi-dev/ticketbookplatform"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#projects"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection("#projects");
+                  }}
                 />
               }
             >
-              <GithubIcon className="mr-2 h-4 w-4" />
-              View Project
+              Explore My Work
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              className="h-11 px-5 text-[15px]"
+              render={
+                <a
+                  href={profile.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download
+                />
+              }
+            >
+              <Download className="h-4 w-4" />
+              Download Resume
             </Button>
           </div>
 
-          {/* Social links */}
-          <div className="mt-6 flex items-center gap-3">
+          <div data-hero-item className="mt-9 flex items-center gap-2.5">
             {profile.socials.map((social) => {
               const Icon = socialIcons[social.icon];
               return (
-                <Button
+                <a
                   key={social.label}
-                  variant="ghost"
-                  size="icon"
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={social.label}
-                  render={<a href={social.url} target="_blank" rel="noopener noreferrer" />}
+                  className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-card text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary"
                 >
-                  {Icon && <Icon className="h-5 w-5" />}
-                </Button>
+                  {Icon && <Icon className="h-[18px] w-[18px]" />}
+                </a>
               );
             })}
+            <a
+              href={`mailto:${profile.email}`}
+              aria-label="Email"
+              className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-card text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary"
+            >
+              <Mail className="h-[18px] w-[18px]" />
+            </a>
+            <span className="ml-2 hidden font-mono text-xs text-muted-foreground sm:block">
+              {profile.email}
+            </span>
+          </div>
+        </div>
+
+        {/* Visual */}
+        <div className="lg:col-span-5">
+          <div data-hero-photo className="relative mx-auto max-w-sm lg:max-w-none">
+            <div
+              className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-tr from-primary/25 via-primary/5 to-transparent blur-2xl"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border border-primary/25"
+              aria-hidden="true"
+            />
+            <figure className="relative rounded-[2rem] border border-border bg-card p-2.5 shadow-2xl shadow-black/10">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.55rem]">
+                <ImageWithFallback
+                  src={profile.photo}
+                  alt={`${profile.name}'s profile photo`}
+                  fill
+                  className="object-cover"
+                  priority
+                  fallbackText={profile.name
+                    .split(" ")
+                    .map((n) => n[0])
+                    .join("")}
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"
+                  aria-hidden="true"
+                />
+              </div>
+              <figcaption className="flex items-center justify-between px-3 pt-3.5 pb-2">
+                <div>
+                  <p className="text-sm font-semibold text-foreground">
+                    {profile.name}
+                  </p>
+                  <p className="font-mono text-xs text-muted-foreground">
+                    {profile.role}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+                  <MapPin className="h-3.5 w-3.5 text-primary" />
+                  Bangladesh
+                </span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
 
-      {/* Scroll down indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <ArrowDown className="h-6 w-6 text-muted-foreground" />
+      {/* Scroll cue */}
+      <div className="mt-16 hidden justify-center lg:flex" aria-hidden="true">
+        <div className="flex h-10 w-6 items-start justify-center rounded-full border border-border p-1.5">
+          <ArrowDown className="h-3.5 w-3.5 animate-bounce text-muted-foreground" />
+        </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
